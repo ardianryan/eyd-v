@@ -97,6 +97,34 @@ export function listCategories(): string[];
 export function startServer(port?: number): Promise<any>;
 export function createEydServer(): any;
 
+export interface RemotionCaption {
+  text: string;
+  startMs: number;
+  endMs: number;
+  timestampMs?: number | null;
+  confidence?: number | null;
+  pageBreakAfter?: boolean;
+  [key: string]: any;
+}
+
+export interface RemotionCaptionResult {
+  valid: boolean;
+  errorCount: number;
+  transcriptErrorCount: number;
+  errors: Array<EydError & { captionIndex: number; startMs: number | null; endMs: number | null }>;
+  transcriptErrors: EydError[];
+  captions: RemotionCaption[];
+}
+
+export interface StreamOptions extends CheckOptions {
+  format?: 'ndjson' | 'text' | 'captions';
+  fix?: boolean;
+}
+
+export function createEydStream(options?: StreamOptions): NodeJS.ReadWriteStream;
+export function lintRemotionCaptionItem(caption: RemotionCaption, options?: CheckOptions): { caption: RemotionCaption; valid: boolean; errorCount: number; errors: EydError[] };
+export function lintRemotionCaptions(captions: RemotionCaption[], options?: CheckOptions): RemotionCaptionResult;
+
 export interface AcademicOptions {
   citationStyle?: 'apa' | 'ieee';
   avoidFirstPerson?: boolean;

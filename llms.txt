@@ -28,6 +28,7 @@
 - Skill Akademik: skills/eyd-v-academic/SKILL.md (bahasa efektif akademik, protokol parafrase, sitasi APA 7 / IEEE)
 - Skill Copywriting: skills/eyd-v-marketing/SKILL.md (5 keputusan, EPI, AIDA/PAS/BAB/HSO/FAB, media sosial)
 - Skill Humanizer ID: skills/eyd-v-humanizer/SKILL.md (26 pola anti-AI writing)
+- Skill Remotion Streaming: skills/eyd-v-remotion/SKILL.md (stream teks & takarir @remotion/captions)
 - Panduan Akademik: docs/profesional/04-karya-ilmiah-dan-akademik.md
 - Command: node bin/cli.js academic naskah.md --citation-style=apa|ieee --json (atau eyd-v setelah pasang via Git)
 - Library: reviewAcademic(text, options); REST: POST /api/academic; MCP: review_academic.

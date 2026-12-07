@@ -5,6 +5,18 @@ Format catatan ini mengacu pada panduan [Keep a Changelog](https://keepachangelo
 
 ---
 
+## [5.3.2] - 2026-12-07
+
+### Ditambahkan
+
+- Sub-skill **EYD V untuk Remotion** (`skills/eyd-v-remotion/SKILL.md`) dan [panduan penulisan video & Remotion](docs/profesional/08-penulisan-video-dan-remotion.md) untuk penyelarasan teks, *lower third*, dan takarir video secara langsung.
+- Mesin streaming real-time `createEydStream()` serta helper `lintRemotionCaptionItem()` dan `lintRemotionCaptions()` (`src/stream.js`, diekspor di `src/index.js` & `src/index.d.ts`) yang menjaga stempel waktu (`startMs`, `endMs`) serta spasi awal token `@remotion/captions`.
+- Perintah CLI `eyd-v stream` (`--format=ndjson|text|captions --fix`) dan `eyd-v remotion <json|-> [--fix]`.
+- Endpoint REST `POST /api/remotion/captions` dan tool MCP `check_remotion_captions`.
+- Pengujian unit & integrasi streaming/Remotion di `tests/stream-remotion.test.js`.
+
+---
+
 ## [5.3.1] - 2026-12-07
 
 ### Ditambahkan

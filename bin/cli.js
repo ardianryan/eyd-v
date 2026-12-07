@@ -10,7 +10,7 @@ const path = require('path');
 const os = require('os');
 const readline = require('readline');
 const { execSync } = require('child_process');
-const { checkEyd, searchRules, getRuleById, listCategories, checkSingleWord, lookupTechTerm, getTechTerms, lookupLegalFinanceTerm, getLegalFinanceTerms, startServer } = require('../src/index');
+const { checkEyd, searchRules, getRuleById, listCategories, checkSingleWord, lookupTechTerm, getTechTerms, lookupLegalFinanceTerm, getLegalFinanceTerms, startServer, createEydStream, lintRemotionCaptions } = require('../src/index');
 const { startMcpServer } = require('../src/mcp-server');
 
 const PKG = require('../package.json');
@@ -74,11 +74,13 @@ ${COLOR.bold}PERINTAH UTAMA:${COLOR.reset}
   ${COLOR.green}list${COLOR.reset}                     Lihat daftar bab dan pasal EYD V
   ${COLOR.green}rule${COLOR.reset} <id-pasal>          Tampilkan isi lengkap satu pasal
   ${COLOR.green}install${COLOR.reset}                  Pasang Agent Skill ke IDE / AI coding agent
+  ${COLOR.green}stream${COLOR.reset}                   Alirkan teks/NDJSON/takarir real-time via stdin (--format=ndjson|text|captions)
+  ${COLOR.green}remotion${COLOR.reset} <json|->        Periksa/perbaiki takarir @remotion/captions JSON (jaga stempel waktu)
   ${COLOR.green}mcp${COLOR.reset}                      Jalankan Model Context Protocol (MCP) server stdio
   ${COLOR.green}hook${COLOR.reset} / ${COLOR.green}init-hook${COLOR.reset}         Pasang Git pre-commit hook otomatis
 
 ${COLOR.bold}OPSI PERINTAH CHECK:${COLOR.reset}
-  --mode=[ux|marketing|seo|academic]  Pilih ranah penulisan profesional
+  --mode=[ux|marketing|seo|academic|legal|finance]  Pilih ranah penulisan profesional
   --score                             Tampilkan metrik & skor keterbacaan naskah
   --staged                            Periksa hanya berkas yang di-stage di git
   --format=[human|json|github]        Format keluaran (human, json, atau github annotations)
@@ -901,7 +903,82 @@ function handleWatch() {
   });
 }
 
+function handleStream() {
+  const flags = args.slice(1);
+  const formatFlag = flags.find(f => f.startsWith('--format='));
+  const modeFlag = flags.find(f => f.startsWith('--mode='));
+  const fix = flags.includes('--fix') || flags.includes('-f');
+  const format = formatFlag ? formatFlag.split('=')[1].toLowerCase() : 'ndjson';
+  if (!['ndjson', 'text', 'captions'].includes(format)) {
+    console.error(`${COLOR.red}[GALAT] Format stream harus ndjson, text, atau captions.${COLOR.reset}`);
+    process.exit(2);
+  }
+  const config = loadConfig();
+  const mode = modeFlag ? modeFlag.split('=')[1].toLowerCase() : (config.mode || 'general');
+  const stream = createEydStream({
+    format,
+    fix,
+    mode,
+    ignoreWords: config.ignoreWords || [],
+    preferredPronoun: config.preferredPronoun || null
+  });
+  process.stdin.setEncoding('utf8');
+  process.stdin.pipe(stream).pipe(process.stdout);
+}
+
+function handleRemotion() {
+  try {
+    const flags = args.slice(1).filter(a => a.startsWith('-'));
+    const target = args.slice(1).find(a => !a.startsWith('-')) || '-';
+    const isFix = flags.includes('--fix') || flags.includes('-f');
+    const isJson = flags.includes('--json') || isFix;
+    const modeFlag = flags.find(f => f.startsWith('--mode='));
+    const config = loadConfig();
+    const mode = modeFlag ? modeFlag.split('=')[1].toLowerCase() : (config.mode || 'general');
+    if (target === '-' && process.stdin.isTTY) {
+      throw new Error('Masukkan berkas JSON takarir Remotion atau alirkan melalui stdin.');
+    }
+    const filePath = target !== '-' ? path.resolve(target) : null;
+    const raw = fs.readFileSync(filePath || 0, 'utf8');
+    const captions = JSON.parse(raw);
+    const result = lintRemotionCaptions(captions, {
+      mode,
+      ignoreWords: config.ignoreWords || [],
+      preferredPronoun: config.preferredPronoun || null
+    });
+
+    if (isFix && filePath) {
+      fs.writeFileSync(filePath + '.bak', raw, 'utf8');
+      fs.writeFileSync(filePath, JSON.stringify(result.captions, null, 2) + '\n', 'utf8');
+    }
+
+    if (isFix && !filePath) {
+      process.stdout.write(JSON.stringify(result.captions, null, 2) + '\n');
+    } else if (isJson) {
+      process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+    } else {
+      console.log(`Pemeriksaan takarir Remotion: ${result.errorCount} temuan per token, ${result.transcriptErrorCount} temuan transkrip utuh.`);
+      result.errors.forEach(e => {
+        console.log(`  [${e.captionIndex}] (${e.startMs}-${e.endMs} ms) "${e.original}" -> "${e.suggestion}" (${e.rule})`);
+      });
+      result.transcriptErrors.forEach(e => {
+        console.log(`  [transkrip] "${e.original}" -> "${e.suggestion}" (${e.rule})`);
+      });
+    }
+    process.exitCode = isFix ? 0 : (result.valid ? 0 : 1);
+  } catch (err) {
+    console.error(`[GALAT] ${err.message}`);
+    process.exitCode = 2;
+  }
+}
+
 switch (command) {
+  case 'stream':
+    handleStream();
+    break;
+  case 'remotion':
+    handleRemotion();
+    break;
   case 'academic':
     handleAcademic();
     break;

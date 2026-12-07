@@ -2,6 +2,7 @@
 
 const readline = require('readline');
 const { searchRules, getRuleById, checkEyd, getLeksikon } = require('./index');
+const { lintRemotionCaptions } = require('./stream');
 
 const SERVER_NAME = 'eyd-v-mcp-server';
 const SERVER_VERSION = '1.0.0';
@@ -104,6 +105,25 @@ const TOOLS = [
       },
       required: ['query']
     }
+  },
+  {
+    name: 'check_remotion_captions',
+    description: 'Memeriksa dan menyelaraskan larik takarir Remotion (@remotion/captions Caption[]) sesuai kaidah EYD V sambil menjaga stempel waktu dan spasi token.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        captions: {
+          type: 'array',
+          description: 'Larik objek Caption Remotion ({ text, startMs, endMs, timestampMs, confidence })'
+        },
+        domain: {
+          type: 'string',
+          enum: ['general', 'ux', 'marketing', 'seo', 'academic', 'legal', 'finance'],
+          description: 'Ranah penulisan profesional. Default: general'
+        }
+      },
+      required: ['captions']
+    }
   }
 ];
 
@@ -146,6 +166,9 @@ function handleToolCall(name, args) {
         total: results.length,
         terms: results
       };
+    }
+    case 'check_remotion_captions': {
+      return lintRemotionCaptions(args.captions, { mode: args.domain || 'general' });
     }
     default:
       throw new Error(`Tool tidak dikenal: ${name}`);

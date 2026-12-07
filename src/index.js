@@ -111,10 +111,14 @@ function startServer(port = 3000) {
 }
 
 const { checkSingleWord, getTechTerms, lookupTechTerm, getLegalFinanceTerms, lookupLegalFinanceTerm } = require('./linter');
+const { createEydStream, lintRemotionCaptionItem, lintRemotionCaptions } = require('./stream');
 
 module.exports = {
   checkEyd,
   reviewAcademic: require('./academic').reviewAcademic,
+  createEydStream,
+  lintRemotionCaptionItem,
+  lintRemotionCaptions,
   checkSingleWord,
   getLeksikon,
   getAllRules,

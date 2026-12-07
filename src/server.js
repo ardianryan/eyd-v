@@ -1,6 +1,6 @@
 const http = require('http');
 const url = require('url');
-const { checkEyd, searchRules, getRuleById, listCategories, checkSingleWord, lookupTechTerm, getTechTerms, lookupLegalFinanceTerm, getLegalFinanceTerms } = require('./index');
+const { checkEyd, searchRules, getRuleById, listCategories, checkSingleWord, lookupTechTerm, getTechTerms, lookupLegalFinanceTerm, getLegalFinanceTerms, lintRemotionCaptions } = require('./index');
 
 function createEydServer() {
   return http.createServer((req, res) => {
@@ -19,7 +19,7 @@ function createEydServer() {
 
     if (pathname === '/health' || pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ status: 'ok', service: 'eyd-v', version: '5.3.1' }));
+      res.end(JSON.stringify({ status: 'ok', service: 'eyd-v', version: '5.3.2' }));
       return;
     }
 
@@ -36,6 +36,30 @@ function createEydServer() {
         } catch (error) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({ error: 'INVALID_ACADEMIC_INPUT', message: error.message }));
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/remotion/captions' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body);
+          if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+            throw new TypeError('Payload wajib berupa objek dengan properti captions.');
+          }
+          const result = lintRemotionCaptions(payload.captions, {
+            mode: payload.mode || 'general',
+            ignoreWords: payload.ignoreWords || [],
+            preferredPronoun: payload.preferredPronoun || null
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(result));
+        } catch (error) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'INVALID_REMOTION_CAPTIONS', message: error.message }));
         }
       });
       return;

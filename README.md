@@ -106,6 +106,7 @@ Modul penulisan domain khusus yang dapat diaktifkan melalui opsi CLI `--mode=<do
 | **Hukum & Regulasi** | [`skills/eyd-v-legal/`](skills/eyd-v-legal/) | [`docs/profesional/06-penulisan-hukum-dan-perundang-undangan.md`](docs/profesional/06-penulisan-hukum-dan-perundang-undangan.md) | Kepatuhan UU No. 12/2011, terminologi baku (*klausula*, *keadaan kahar*), eliminasi ambiguitas. |
 | **Bisnis & Keuangan** | [`skills/eyd-v-finance/`](skills/eyd-v-finance/) | [`docs/profesional/07-penulisan-bisnis-dan-finansial.md`](docs/profesional/07-penulisan-bisnis-dan-finansial.md) | Format rupiah baku, terminologi pasar modal & akuntansi (*arus kas*, *keuntungan modal*, *agunan*). |
 | **Humanizer (Anti-AI Slop)** | [`skills/eyd-v-humanizer/`](skills/eyd-v-humanizer/) | [`docs/panduan-anti-slop-penulisan-alami.md`](docs/panduan-anti-slop-penulisan-alami.md) | Adaptasi bahasa Indonesia dari [`blader/humanizer`](https://github.com/blader/humanizer) (26 pola anti-AI slop) selaras EYD V. |
+| **Video & Remotion** | [`skills/eyd-v-remotion/`](skills/eyd-v-remotion/) | [`docs/profesional/08-penulisan-video-dan-remotion.md`](docs/profesional/08-penulisan-video-dan-remotion.md) | Streaming real-time (`eyd-v stream`) dan takarir `@remotion/captions` (`eyd-v remotion`) bebas AI slop & patuh EYD V. |
 
 ---
 
@@ -176,9 +177,12 @@ eyd-v check locales/id.json
 # Format anotasi bawaan GitHub Actions (--format=github)
 eyd-v check docs/ --format=github
 
-# Dukungan Stdin / Pipeline Unix
+# Dukungan Stdin / Pipeline Unix & Streaming Real-Time (termasuk Remotion)
 cat naskah.txt | eyd-v check
 git diff | eyd-v check
+cat narasi.txt | eyd-v stream --format=text --mode=marketing --fix
+cat captions.ndjson | eyd-v stream --format=captions --fix
+eyd-v remotion public/captions.json --fix
 
 # Keluaran JSON terstruktur untuk bot / pipeline CI/CD
 eyd-v check "Sistem analisa ini penting, karena baru." --json
@@ -309,7 +313,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Jalankan EYD V Linter
-        uses: ardianryan/eyd-v@v5.3.1
+        uses: ardianryan/eyd-v@v5.3.2
         with:
           path: "docs/"
           mode: "general"
@@ -440,7 +444,8 @@ eyd-v/
 │   ├── eyd-v-academic/               # Sub-skill karya ilmiah
 │   ├── eyd-v-legal/                  # Sub-skill hukum & regulasi
 │   ├── eyd-v-finance/                # Sub-skill bisnis & finansial
-│   └── eyd-v-humanizer/              # Sub-skill Humanizer bahasa Indonesia (26 pola)
+│   ├── eyd-v-humanizer/              # Sub-skill Humanizer bahasa Indonesia (26 pola)
+│   └── eyd-v-remotion/               # Sub-skill streaming & takarir Remotion
 ├── data/
 │   ├── eyd-v-all-rules.json          # Dataset lengkap seluruh pasal EYD V
 │   ├── eyd-v-chunks.jsonl            # 246 semantic chunks siap RAG
@@ -514,7 +519,7 @@ Proyek ini menjunjung tinggi standar tata kelola proyek sumber terbuka yang tran
 
 Skill akademik membantu merumuskan pertanyaan, menyusun strategi pencarian, membuat matriks literatur, menyintesis bahan, menyusun draf, dan meninjau klaim. Baca [panduan akademik](skills/eyd-v-academic/SKILL.md). Data atau sumber yang belum tersedia ditandai secara eksplisit; tidak diisi dengan hasil rekaan.
 
-Fitur akademik pada bagian ini tersedia mulai rilis **5.3.1** dan juga dapat dijalankan langsung dari checkout repositori melalui `node bin/cli.js academic …` atau perintah `eyd-v academic …` setelah instalasi Git.
+Fitur akademik pada bagian ini tersedia mulai rilis **5.3.1** (dan fitur streaming/Remotion pada **5.3.2**) serta dapat dijalankan langsung dari checkout repositori melalui `node bin/cli.js ...` atau perintah `eyd-v ...` setelah instalasi Git.
 
 ### Tinjauan lokal melalui CLI
 

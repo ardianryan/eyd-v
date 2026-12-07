@@ -1,4 +1,4 @@
-const CACHE_NAME = "eyd-v-cache-v5.3.1";
+const CACHE_NAME = "eyd-v-cache-v5.3.2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",

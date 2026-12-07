@@ -42,7 +42,7 @@ KAIDAH WAJIB EYD V:
    - HINDARI kata penggelembung tanpa bukti konkret: "sangat krusial", "menyelami", "memiliki peran penting dalam".
    - Terapkan variasi panjang kalimat: padukan kalimat pendek yang lugas dengan kalimat penjelas sedang. Tulis langsung ke pokok permasalahan (to-the-point).
 
-8. RAGAM PROFESIONAL & PADANAN TEKNOLOGI (v5.3.1):
+8. RAGAM PROFESIONAL & PADANAN TEKNOLOGI (v5.3.2):
    - UX Writing: Utamakan kejelasan, keringkasan, dan konsistensi pronomina (mis. konsisten gunakan 'Anda' atau 'kamu').
    - Pemasaran & Copywriting: Gunakan bahasa persuasif tanpa klaim sepihak berlebihan (etika pariwara), jaga sapaan tunggal, hindari jembatan solusi klise ("Kini hadir..."), dan hindari 'terbaik/terhebat di dunia' tanpa fakta.
    - SEO Organik: Terapkan format judul optimal (50–60 karakter) dan perincian hierarkis logis.

@@ -185,7 +185,7 @@ Ketika pengguna meminta memeriksa teks naskah:
 
 ---
 
-## 5. Panduan Domain Profesional & Istilah Teknologi (v5.3.1)
+## 5. Panduan Domain Profesional & Istilah Teknologi (v5.3.2)
 
 Untuk kebutuhan penulisan profesional spesifik, rujuk panduan dan sub-skill berikut:
 
@@ -206,6 +206,8 @@ Untuk kebutuhan penulisan profesional spesifik, rujuk panduan dan sub-skill beri
    - Cetak miring istilah asing yang belum memiliki padanan baku mapan.
 6. **Humanizer Bahasa Indonesia & Anti-Slop AI** (`skills/eyd-v-humanizer/` | `docs/panduan-anti-slop-penulisan-alami.md`):
    - Adaptasi lengkap 26 pola penyuntingan dari `blader/humanizer` (v4.0.0) ke bahasa Indonesia selaras EYD V untuk menghilangkan pola tulisan robotik tanpa mengubah fakta maupun suara penulis.
+7. **Video & Remotion Streaming** (`skills/eyd-v-remotion/` | `docs/profesional/08-penulisan-video-dan-remotion.md`):
+   - Penyelarasan teks layar, narasi, dan takarir `@remotion/captions` secara real-time melalui `eyd-v stream`, `eyd-v remotion`, `createEydStream()`, dan MCP `check_remotion_captions` tanpa mengubah stempel waktu.
 
 
 ## Klaim dan bahan riset

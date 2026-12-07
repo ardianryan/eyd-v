@@ -1,6 +1,6 @@
 {
   "name": "eyd-v",
-  "version": "5.3.1",
+  "version": "5.3.2",
   "description": "Universal AI Agent Skill, Dataset & Linter for Indonesian Spelling and Grammar based on EYD Edisi Kelima (Kemendikdasmen RI)",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -9,7 +9,7 @@
     "eyd-v-skill": "./bin/cli.js"
   },
   "scripts": {
-    "test": "node tests/test-linter.js && node --test tests/academic.test.js",
+    "test": "node tests/test-linter.js && node --test tests/academic.test.js tests/stream-remotion.test.js",
     "build:skill": "node scripts/build-claude-skill.js",
     "scrape": "node scripts/scrape.js",
     "mcp": "node src/mcp-server.js",

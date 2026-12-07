@@ -165,7 +165,7 @@ test('REST API, MCP calls and stdio protocol share library results', async () =>
 
 test('custom and project installations include standalone academic resources', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eyd-install-'));
-  const required = ['SKILL.md', 'skills/eyd-v-academic/SKILL.md', 'skills/eyd-v-academic/references/bahasa-akademik.md', 'skills/eyd-v-academic/references/matriks-literatur.md', 'skills/eyd-v-academic/references/pemeriksaan-klaim.md', 'skills/eyd-v-academic/references/sitasi.md', 'skills/eyd-v-academic/templates/imrad-abstract.md', 'skills/eyd-v-humanizer/SKILL.md', 'skills/eyd-v-marketing/SKILL.md', 'skills/eyd-v-marketing/references/copywriting.md', 'skills/eyd-v-marketing/references/media-sosial.md', 'docs/02-penulisan-kata/kata-depan.md'];
+  const required = ['SKILL.md', 'skills/eyd-v-academic/SKILL.md', 'skills/eyd-v-academic/references/bahasa-akademik.md', 'skills/eyd-v-academic/references/matriks-literatur.md', 'skills/eyd-v-academic/references/pemeriksaan-klaim.md', 'skills/eyd-v-academic/references/sitasi.md', 'skills/eyd-v-academic/templates/imrad-abstract.md', 'skills/eyd-v-humanizer/SKILL.md', 'skills/eyd-v-marketing/SKILL.md', 'skills/eyd-v-marketing/references/copywriting.md', 'skills/eyd-v-marketing/references/media-sosial.md', 'skills/eyd-v-remotion/SKILL.md', 'docs/02-penulisan-kata/kata-depan.md'];
   try {
     const custom = path.join(dir, 'custom');
     assert.equal(run(['install', '--target', custom], undefined, dir).status, 0);
