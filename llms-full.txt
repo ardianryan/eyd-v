@@ -1767,9 +1767,9 @@ Saat menyunting, pertahankan angka, satuan, hasil, arah hubungan, kutipan, dan i
 ## Pemeriksaan lokal
 
 ```sh
-npx eyd-v academic naskah.md --citation-style=apa
-npx eyd-v academic naskah.md --citation-style=ieee --json
-npx eyd-v check naskah.md --mode=academic --fix
+node bin/cli.js academic naskah.md --citation-style=apa
+node bin/cli.js academic naskah.md --citation-style=ieee --json
+node bin/cli.js check naskah.md --mode=academic --fix
 ```
 
 Command `academic` tidak menulis ulang berkas. Pencocokan sitasi memerlukan gaya eksplisit. Daftar pustaka ditempatkan di akhir naskah dengan judul `Daftar Pustaka` atau `References`. Command `check` dalam mode akademik melindungi kutipan, kode, angka, URL, DOI, sitasi umum, dan daftar pustaka dari koreksi.

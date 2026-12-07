@@ -6,6 +6,7 @@
 - Bentuk baku: 'mengubah', 'analisis', 'praktik', 'izin', 'jadwal', 'antre', 'risiko'.
 - Tanpa koma sebelum: 'karena', 'sehingga', 'bahwa' jika anak kalimat berada di belakang.
 - Utamakan padanan teknologi baku ('unduh', 'unggah', 'rekayasa prompt') atau cetak miring kata asing.
+- Untuk penyuntingan alami & penghapusan pola AI, baca `.agents/skills/eyd-v/skills/eyd-v-humanizer/SKILL.md`.
 
 
 ## Riset dan integritas bahan

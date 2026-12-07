@@ -123,9 +123,9 @@ Tujuan glosarium ini adalah memandu perekayasa perangkat lunak, penulis teknis (
 Gunakan perintah terminal bawaan `eyd-v` untuk memeriksa padanan istilah secara instan:
 
 ```bash
-npx eyd-v istilah cache
-npx eyd-v istilah deployment
-npx eyd-v istilah prompt
+eyd-v istilah cache
+eyd-v istilah deployment
+eyd-v istilah prompt
 ```
 
 <!-- eyd-v:docs-navigation -->

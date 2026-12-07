@@ -5,10 +5,14 @@ Format catatan ini mengacu pada panduan [Keep a Changelog](https://keepachangelo
 
 ---
 
-## [Unreleased]
+## [5.3.1] - 2026-12-07
 
 ### Ditambahkan
 
+- Sub-skill **Humanizer Bahasa Indonesia** (`skills/eyd-v-humanizer/SKILL.md`), adaptasi lengkap 26 pola penghilang jejak tulisan AI dari [blader/humanizer](https://github.com/blader/humanizer) v4.0.0 yang diselaraskan dengan kaidah EYD V.
+- Pengayaan sub-skill **Copywriting & Pemasaran** (`skills/eyd-v-marketing/`) dan [panduan pemasaran](docs/profesional/02-copywriting-dan-pemasaran.md) dari [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) (MIT): 5 keputusan prapenulisan, konsistensi sapaan tunggal, kerangka AIDA/PAS/BAB/HSO/FAB, jembatan anti-bot, bank CTA, email marketing, aturan EPI Amandemen 2020 butir 1.2.2, serta konvensi Instagram/TikTok/X/LinkedIn/Facebook dan bank hook.
+- Pengayaan sub-skill **Akademik & Penelitian** (`skills/eyd-v-academic/`) dan [panduan karya ilmiah](docs/profesional/04-karya-ilmiah-dan-akademik.md) dari [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) (MIT): prioritas penyuntingan (struktur 34%, ejaan 21%, diksi 18%), 7 pilar kalimat efektif akademik, kehematan, prosedur parafrase 4 langkah, protokol verifikasi sitasi anti-halusinasi, anatomi artikel IMRaD, dan bagian pendukung naskah.
+- Pemasang otomatis berbasis Git melalui [install.sh](install.sh) tanpa ketergantungan pada `npx`.
 - Tinjauan akademik lokal melalui `reviewAcademic`, CLI `academic`, REST `/api/academic`, dan MCP `review_academic`.
 - Pencocokan sitasi umum APA penulis–tahun dan IEEE bernomor, dengan laporan format yang memerlukan pemeriksaan manual.
 - Panduan riset, matriks literatur, peninjauan klaim, dan integritas bahan pada skill serta prompt lintas platform.
@@ -16,10 +20,12 @@ Format catatan ini mengacu pada panduan [Keep a Changelog](https://keepachangelo
 
 ### Diperbaiki
 
+- Menghilangkan ketergantungan `npx` di dokumentasi, `bin/cli.js` (termasuk pre-commit hook), `action.yml` (`github.action_path`), workflow lint, `demo/index.html`, dan templat isu menuju instalasi berbasis Git.
+- Pemeliharaan dependensi (`cheerio` `^1.2.0`, `turndown` `^7.2.5`, `undici` `7.30.5` sehingga `npm audit` bebas kerentanan), penyelarasan mesin Node.js (`>=20.18.1` pada `package.json`, CI matrix `20.x`/`22.x`/`24.x`, dan Node `22` pada workflow/action), serta sinkronisasi `docker-compose.yml`, `demo/sw.js`, `src/index.d.ts`, `src/mcp-server.js`, dan `CITATION.*`.
 - Mode akademik melindungi angka, kutipan, kode, URL, DOI, sitasi, dan daftar pustaka dari koreksi otomatis.
 - Persona pertama menjadi preferensi gaya; “saya” dan “kami” tidak dilarang secara bawaan.
 - Templat abstrak menggunakan isian alih-alih angka hasil tanpa sumber.
-- Installer dan arsip skill menyertakan sumber pendukung yang dirujuk.
+- Installer dan arsip skill menyertakan seluruh sumber pendukung baru (`eyd-v-humanizer`, referensi `eyd-v-marketing`, dan `eyd-v-academic`).
 
 ### Dokumentasi dan distribusi
 
@@ -37,7 +43,6 @@ Format catatan ini mengacu pada panduan [Keep a Changelog](https://keepachangelo
 - Pemeriksaan berjalan lokal pada teks UTF-8/Markdown; belum mencakup penelusuran literatur daring atau PDF/DOCX.
 - Pencocokan sitasi memeriksa konsistensi internal, bukan keberadaan publikasi atau dukungan sumber terhadap klaim.
 - Demo web, ekstensi VS Code, dan Worker belum menyediakan antarmuka tinjauan akademik baru.
-- Bagian Unreleased mencatat perubahan di repositori; belum menyatakan publikasi versi npm baru.
 
 ## [5.3.0] - 2026-10-01
 

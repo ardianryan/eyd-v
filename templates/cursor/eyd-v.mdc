@@ -27,6 +27,7 @@ Saat menulis teks, dokumentasi, commit message, atau respons dalam bahasa Indone
    - Utamakan padanan baku: `unduh` (download), `unggah` (upload), `rekayasa prompt` (prompt engineering), `basis data` (database).
    - Cetak miring istilah asing bila belum ada padanan mapan.
    - Pada teks antarmuka (UX), gunakan kalimat ringkas dan konsisten pronomina (`Anda` atau `kamu`).
+   - Untuk penyuntingan alami & penghapusan pola AI (26 pola Humanizer), baca `.agents/skills/eyd-v/skills/eyd-v-humanizer/SKILL.md` (relatif terhadap akar proyek).
 
 
 ## Riset dan integritas bahan

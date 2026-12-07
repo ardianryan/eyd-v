@@ -26,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Run EYD V Linter on Changed Markdown Files
         run: |
@@ -34,6 +34,6 @@ jobs:
           git diff --name-only origin/main...HEAD -- '*.md' | while read file; do
             if [ -f "$file" ]; then
               echo "Memeriksa: $file"
-              npx eyd-v check "$file" || exit 1
+              node bin/cli.js check "$file" || exit 1
             fi
           done

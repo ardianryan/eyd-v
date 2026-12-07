@@ -10,7 +10,7 @@ assignees: []
 Jelaskan secara ringkas dan padat apa masalah atau kesalahan yang Anda temukan.
 
 **Langkah Reproduksi Masalah**
-1. Jalankan perintah: `npx eyd-v check "..."`
+1. Jalankan perintah: `eyd-v check "..."` (atau `node bin/cli.js check "..."`)
 2. Atau masukkan teks: `...`
 3. Amati hasil output.
 
@@ -23,7 +23,7 @@ Cantumkan pasal atau tautan pedoman resmi jika relevan (misal: `https://ejaan.ke
 **Informasi Lingkungan (Environment):**
 - Versi OS: [misal: macOS 14 / Ubuntu 22.04 / Windows 11]
 - Versi Node.js: [misal: v20.10.0]
-- Versi eyd-v: [misal: v5.0.0]
+- Versi eyd-v: [misal: v5.3.1]
 
 **Jika masalah berkaitan dengan tinjauan akademik**
 

@@ -15,6 +15,7 @@
 - [Penulisan Unsur Serapan](docs/04-penulisan-unsur-serapan/): Penyesuaian ejaan bahasa asing (Arab, Belanda, Inggris, Sanskerta) ke dalam bahasa Indonesia baku.
 - [Kaidah Peluluhan KTSP](docs/kaidah-peluluhan-ktsp.md): Fonem k, t, s, p pada kata dasar luluh bila huruf kedua vokal (ubah -> mengubah, pesona -> memesona).
 - [Panduan Penulisan Alami & Anti-Slop AI](docs/panduan-anti-slop-penulisan-alami.md): Menghilangkan klise AI, koma berceceran, kalimat monoton, dan kata penggelembung puffery.
+- [Humanizer Bahasa Indonesia](skills/eyd-v-humanizer/SKILL.md): Adaptasi 26 pola anti-AI writing dari blader/humanizer v4.0.0 selaras EYD V.
 
 ## Dataset AI & Tools
 - [RAG Semantic Chunks](data/eyd-v-chunks.jsonl): 246 potongan pasal semantis siap indeks ke Vector DB.
@@ -22,10 +23,12 @@
 - [DPO Preference Dataset](data/ai-learning/dpo-preference.jsonl): 75 pasang respons baku vs nonbaku untuk penyelarasan model.
 - [Kamus Leksikon Baku](data/leksikon-kata-baku.json): Kamus kata baku vs variasi nonbaku populer.
 
-## Riset dan naskah akademik
+## Riset, Copywriting, dan Humanizer
 
-- Skill: skills/eyd-v-academic/SKILL.md
-- Panduan: docs/profesional/04-karya-ilmiah-dan-akademik.md
-- Command: eyd-v academic naskah.md --citation-style=apa|ieee --json
+- Skill Akademik: skills/eyd-v-academic/SKILL.md (bahasa efektif akademik, protokol parafrase, sitasi APA 7 / IEEE)
+- Skill Copywriting: skills/eyd-v-marketing/SKILL.md (5 keputusan, EPI, AIDA/PAS/BAB/HSO/FAB, media sosial)
+- Skill Humanizer ID: skills/eyd-v-humanizer/SKILL.md (26 pola anti-AI writing)
+- Panduan Akademik: docs/profesional/04-karya-ilmiah-dan-akademik.md
+- Command: node bin/cli.js academic naskah.md --citation-style=apa|ieee --json (atau eyd-v setelah pasang via Git)
 - Library: reviewAcademic(text, options); REST: POST /api/academic; MCP: review_academic.
 - Tinjauan lokal memeriksa bahasa dan konsistensi sitasi umum, bukan kebenaran ilmiah atau keberadaan sumber.

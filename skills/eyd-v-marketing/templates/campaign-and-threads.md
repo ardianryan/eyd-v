@@ -13,8 +13,8 @@ Di era kolaborasi cepat, ketidakkonsistenan istilah bikin dokumentasi terasa ber
 Kami merilis EYD V: linter ejaan bahasa Indonesia zero-dependency yang terintegrasi langsung ke terminal, editor, dan pipeline CI/CD Anda.
 
 [CTA]:
-Coba jalankan sekarang tanpa instalasi:
-npx eyd-v check README.md --score
+Coba jalankan langsung dari repositori:
+node bin/cli.js check README.md --score
 ```
 
 <!-- eyd-v:docs-navigation -->

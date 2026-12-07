@@ -46,7 +46,7 @@ Setiap agen AI atau penulis harus mematuhi tiga tahap ini:
    - Singkirkan koma sebelum konjungsi subordinatif (*karena, sehingga, bahwa*).
 3. **Sesudah Menulis (*Post-writing / Verification*)**:
    - Lakukan *read-aloud test* (baca nyaring dalam hati, apakah terdengar mengalir seperti manusia berbicara).
-   - Jalankan linter EYD V: `npx eyd-v check <berkas>`.
+   - Jalankan linter EYD V: `eyd-v check <berkas>` (atau `node bin/cli.js check <berkas>`).
 
 <!-- eyd-v:docs-navigation -->
 ## Dokumentasi terkait

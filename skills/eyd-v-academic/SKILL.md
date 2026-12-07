@@ -16,10 +16,10 @@ Tentukan pekerjaan dari permintaan pengguna: menyunting bahasa, menyusun dari ba
 
 ## Pilih rujukan sesuai pekerjaan
 
-- Bahasa dan penyuntingan: baca [bahasa akademik](references/bahasa-akademik.md).
+- Bahasa dan penyuntingan (struktur kalimat efektif, kehematan, parafrase, anti-slop akademik): baca [bahasa akademik](references/bahasa-akademik.md).
 - Pertanyaan riset, strategi pencarian, dan sintesis: baca [matriks literatur](references/matriks-literatur.md).
 - Peninjauan substansi: baca [pemeriksaan klaim](references/pemeriksaan-klaim.md).
-- Sitasi APA 7 atau IEEE: baca [sitasi](references/sitasi.md).
+- Anatomi IMRaD, protokol verifikasi rujukan, serta sitasi APA 7 atau IEEE: baca [sitasi](references/sitasi.md).
 
 ## Alur kerja
 

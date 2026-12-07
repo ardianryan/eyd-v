@@ -19,7 +19,7 @@ function createEydServer() {
 
     if (pathname === '/health' || pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ status: 'ok', service: 'eyd-v', version: '5.3.0' }));
+      res.end(JSON.stringify({ status: 'ok', service: 'eyd-v', version: '5.3.1' }));
       return;
     }
 

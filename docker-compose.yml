@@ -1,11 +1,9 @@
-version: "3.8"
-
 services:
   eyd-v:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ardianryan/eyd-v:5.2.0
+    image: ardianryan/eyd-v:5.3.1
     container_name: eyd-v-api
     restart: unless-stopped
     ports:

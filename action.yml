@@ -33,7 +33,7 @@ runs:
     - name: Pasang Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: "20"
+        node-version: "22"
 
     - name: Jalankan EYD V Linter
       shell: bash
@@ -49,4 +49,4 @@ runs:
         fi
 
         echo "Menjalankan EYD V Linter pada ${{ inputs.path }}..."
-        npx --yes eyd-v check "${{ inputs.path }}" --mode="${{ inputs.mode }}" --format="${{ inputs.format }}" $SCORE_FLAG $FIX_FLAG
+        node "${{ github.action_path }}/bin/cli.js" check "${{ inputs.path }}" --mode="${{ inputs.mode }}" --format="${{ inputs.format }}" $SCORE_FLAG $FIX_FLAG

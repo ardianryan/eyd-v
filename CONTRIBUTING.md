@@ -61,7 +61,7 @@ Kami menyarankan penggunaan format standar *Conventional Commits*:
 
 * `feat:` Penambahan aturan linter, endpoint MCP, atau fungsionalitas CLI baru.
 * `fix:` Koreksi aturan ejaan, kata baku, atau penanganan bug kode.
-* `docs:` Pembaruan dokumentasi, panduan npx, atau berkas markdown.
+* `docs:` Pembaruan dokumentasi, panduan Git, atau berkas markdown.
 * `test:` Penambahan kasus uji benchmark atau skrip evaluasi.
 * `refactor:` Restrukturisasi kode tanpa mengubah fungsionalitas utama.
 
@@ -102,7 +102,7 @@ npm run build:skill
 git diff --check
 ```
 
-Perubahan skill harus menjaga tautan relatif agar tetap tersedia setelah instalasi. Bangun ulang arsip skill jika panduan yang didistribusikan berubah. Catat perubahan pada bagian Unreleased di changelog; commit dan push tidak dengan sendirinya menerbitkan paket npm.
+Perubahan skill harus menjaga tautan relatif agar tetap tersedia setelah instalasi. Bangun ulang arsip skill jika panduan yang didistribusikan berubah. Catat perubahan di `CHANGELOG.md` sebelum membuat tag rilis.
 
 <!-- eyd-v:docs-navigation -->
 ## Dokumentasi terkait

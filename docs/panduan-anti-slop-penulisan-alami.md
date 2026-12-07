@@ -109,6 +109,12 @@ Ketika menulis atau meminta AI menyusun menu dan informasi produk:
      - ❌ *"Mohon maaf sebesar-besarnya atas ketidaknyamanan ini, sistem kami sedang mengalami sedikit kendala sehingga tidak dapat memproses..."*
      - ✅ *"Pembayaran belum berhasil. Silakan periksa koneksi internet Anda atau coba metode lain."*
 
+---
+
+## 4. Sub-Skill Humanizer Bahasa Indonesia (26 Pola)
+
+Untuk penyuntingan prosa menyeluruh yang menargetkan 26 pola khas tulisan AI (mulai dari kontras *bukan-X-melainkan-Y*, penutup satu baris dramatis, tiga serangkai paksaan, tanda pisah berlebih, hingga sisa percakapan chatbot) sekaligus menjaga suara penulis, rujuk sub-skill [`skills/eyd-v-humanizer/SKILL.md`](../skills/eyd-v-humanizer/SKILL.md) yang diadaptasi dari [blader/humanizer](https://github.com/blader/humanizer) (MIT).
+
 <!-- eyd-v:docs-navigation -->
 ## Dokumentasi terkait
 

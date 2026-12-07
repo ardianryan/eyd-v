@@ -185,7 +185,7 @@ Ketika pengguna meminta memeriksa teks naskah:
 
 ---
 
-## 5. Panduan Domain Profesional & Istilah Teknologi (v5.2.0)
+## 5. Panduan Domain Profesional & Istilah Teknologi (v5.3.1)
 
 Untuk kebutuhan penulisan profesional spesifik, rujuk panduan dan sub-skill berikut:
 
@@ -193,8 +193,8 @@ Untuk kebutuhan penulisan profesional spesifik, rujuk panduan dan sub-skill beri
    - Prioritaskan keringkasan, kejelasan instruksi, dan pesan kesalahan konstruktif.
    - Jaga konsistensi sapaan pengguna: pilih antara *Anda* (sopan formal) atau *kamu* (santai ramah) di seluruh aplikasi.
 2. **Copywriting & Komunikasi Pemasaran** (`skills/eyd-v-marketing/` | `docs/profesional/02-copywriting-dan-pemasaran.md`):
-   - Patuhi Etika Pariwara Indonesia (EPI): hindari klaim superlatif tanpa data ("terbaik di dunia", "nomor 1").
-   - Formulasikan CTA lugas dan bernilai manfaat nyata.
+   - Patuhi Etika Pariwara Indonesia (EPI Amandemen 2020 butir 1.2.2): hindari klaim superlatif tanpa data riset independen (*"terbaik"*, *"nomor 1"*).
+   - Jaga sapaan tunggal (*Anda* vs *kamu*), hindari jembatan solusi robotik (*"Kini hadir..."*), dan formulasikan tepat satu CTA lugas bernilai manfaat nyata.
 3. **Penulisan SEO Organik** (`skills/eyd-v-seo/` | `docs/profesional/03-penulisan-seo-organik.md`):
    - Optimalkan panjang judul (50–60 karakter) dan deskripsi meta (120–155 karakter).
    - Terapkan hierarki judul (H1, H2, H3) secara terstruktur tanpa penumpukan kata kunci (*keyword stuffing*).
@@ -204,6 +204,8 @@ Untuk kebutuhan penulisan profesional spesifik, rujuk panduan dan sub-skill beri
 5. **Glosarium Istilah Teknologi & AI** (`data/glosarium-istilah-teknologi.json` | `docs/profesional/05-glosarium-istilah-teknologi-dan-ai.md`):
    - Utamakan padanan baku terverifikasi (*rekayasa prompt*, *pembelajaran mesin*, *komputasi awan*, *basis data*, *tangkapan layar*, *antarmuka*).
    - Cetak miring istilah asing yang belum memiliki padanan baku mapan.
+6. **Humanizer Bahasa Indonesia & Anti-Slop AI** (`skills/eyd-v-humanizer/` | `docs/panduan-anti-slop-penulisan-alami.md`):
+   - Adaptasi lengkap 26 pola penyuntingan dari `blader/humanizer` (v4.0.0) ke bahasa Indonesia selaras EYD V untuk menghilangkan pola tulisan robotik tanpa mengubah fakta maupun suara penulis.
 
 
 ## Klaim dan bahan riset

@@ -48,7 +48,7 @@
 - [🌟 Keunggulan Utama](#-keunggulan-utama)
 - [🎯 Domain Penulisan Profesional & Sub-Skill](#-domain-penulisan-profesional--sub-skill)
 - [📖 Glosarium Istilah Teknologi, AI & Komputasi Awan](#-glosarium-istilah-teknologi-ai--komputasi-awan)
-- [Penggunaan Instan via NPX](#penggunaan-instan-via-npx)
+- [Instalasi & Penggunaan Berbasis Git](#instalasi--penggunaan-berbasis-git)
   - [1. Memeriksa Teks atau Berkas Dokumen (Linter)](#1-memeriksa-teks-atau-berkas-dokumen-linter)
   - [2. Cek Cepat Kata Baku & Padanan Istilah](#2-cek-cepat-kata-baku--padanan-istilah)
   - [3. Mode Pemantau Berkas Otomatis (Watch Mode)](#3-mode-pemantau-berkas-otomatis-watch-mode)
@@ -85,8 +85,8 @@
 * 🎬 **Dukungan Berkas Subtitle (.srt & .vtt)**: Pemeriksaan dialog video/film tanpa merusak struktur nomor dan stempel waktu (*timestamp*), serta pemulihan *in-place* dengan `--fix`.
 * 💻 **Ekstensi Resmi VS Code & Cursor IDE**: Diagnostik *real-time* garis bawah bergelombang dan *Quick Fix* satu klik langsung di editor kode.
 * 🤖 **Universal Agent Skill (`SKILL.md`) & Sub-Skills**: Siap dipasang ke Google Antigravity, Claude Code, Cursor IDE, Windsurf, Copilot, Cline, dan agen AI lainnya.
-* ⚡ **Model Context Protocol (MCP Server)**: Dilengkapi server MCP bawaan (`npx eyd-v mcp`) dengan tool `check_spelling`, `search_eyd`, `get_rule`, `lookup_word`, `lookup_tech_term`, dan `review_academic`.
-* **Server REST API & Cloud Native**: REST API mandiri tanpa dependensi luar (`npx eyd-v serve`), Dockerfile multi-stage, docker-compose, Cloudflare Workers endpoint, dan GitHub Actions runner.
+* ⚡ **Model Context Protocol (MCP Server)**: Dilengkapi server MCP bawaan (`eyd-v mcp`) dengan tool `check_spelling`, `search_eyd`, `get_rule`, `lookup_word`, `lookup_tech_term`, dan `review_academic`.
+* **Server REST API & Cloud Native**: REST API mandiri tanpa dependensi luar (`eyd-v serve`), Dockerfile multi-stage, docker-compose, Cloudflare Workers endpoint, dan GitHub Actions runner.
 * 📊 **Indeks Keterbacaan & DevEx**: Fitur skor kemudahan membaca (`--score`), linting git staged (`--staged`), format SARIF & GitHub PR Review, pemantau berkas (`watch`), dan pre-commit hook (`hook`).
 * ✍️ **Panduan Penulisan Alami & Anti-Slop AI**: Mengeliminasi klise robotik (*"di era modern ini"*, *"sangat krusial"*, *"menyelami"*) serta koma subordinatif liar sebelum kata *karena/sehingga*.
 * 🧠 **AI Fine-Tuning & Alignment Ready**: Dilengkapi dataset SFT (ChatML, Alpaca), DPO (Direct Preference Optimization), UX microcopy, marketing copy, dan evaluasi penulisan ilmiah.
@@ -105,6 +105,7 @@ Modul penulisan domain khusus yang dapat diaktifkan melalui opsi CLI `--mode=<do
 | **Karya Ilmiah** | [`skills/eyd-v-academic/`](skills/eyd-v-academic/) | [`docs/profesional/04-karya-ilmiah-dan-akademik.md`](docs/profesional/04-karya-ilmiah-dan-akademik.md) | Perencanaan riset, sintesis literatur, bahasa ilmiah, peninjauan klaim, dan pencocokan sitasi umum APA 7 / IEEE. |
 | **Hukum & Regulasi** | [`skills/eyd-v-legal/`](skills/eyd-v-legal/) | [`docs/profesional/06-penulisan-hukum-dan-perundang-undangan.md`](docs/profesional/06-penulisan-hukum-dan-perundang-undangan.md) | Kepatuhan UU No. 12/2011, terminologi baku (*klausula*, *keadaan kahar*), eliminasi ambiguitas. |
 | **Bisnis & Keuangan** | [`skills/eyd-v-finance/`](skills/eyd-v-finance/) | [`docs/profesional/07-penulisan-bisnis-dan-finansial.md`](docs/profesional/07-penulisan-bisnis-dan-finansial.md) | Format rupiah baku, terminologi pasar modal & akuntansi (*arus kas*, *keuntungan modal*, *agunan*). |
+| **Humanizer (Anti-AI Slop)** | [`skills/eyd-v-humanizer/`](skills/eyd-v-humanizer/) | [`docs/panduan-anti-slop-penulisan-alami.md`](docs/panduan-anti-slop-penulisan-alami.md) | Adaptasi bahasa Indonesia dari [`blader/humanizer`](https://github.com/blader/humanizer) (26 pola anti-AI slop) selaras EYD V. |
 
 ---
 
@@ -123,125 +124,150 @@ Beberapa contoh padanan umum:
 
 ---
 
-## Penggunaan Instan via NPX
+## Instalasi & Penggunaan Berbasis Git
 
-Tidak memerlukan instalasi global, cukup jalankan perintah berikut di terminal:
+`npx` dari registri npm tidak lagi diperlukan—seluruh ekosistem **EYD V** dapat dipasang dan dijalankan langsung menggunakan **Git**:
+
+### 0. Cara Pemasangan Cepat (Pilih Salah Satu)
+
+**Opsi A — Satu Perintah Memasang Skill ke Semua AI Agent (Antigravity, Claude, Cursor, Windsurf, Copilot, Cline):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/ardianryan/eyd-v/main/install.sh | bash -s -- --all
+```
+
+**Opsi B — Pasang Perintah Global `eyd-v` Langsung dari Git:**
+```bash
+npm install -g git+https://github.com/ardianryan/eyd-v.git
+```
+
+**Opsi C — Klon Git Lokal (Tanpa Instalasi Global):**
+```bash
+git clone --depth 1 https://github.com/ardianryan/eyd-v.git
+cd eyd-v
+npm install --omit=dev
+npm link   # Opsional agar perintah `eyd-v` tersedia global; atau jalankan `node bin/cli.js ...`
+```
 
 ### 1. Memeriksa Teks atau Berkas Dokumen (Linter)
 ```bash
 # Periksa kalimat langsung
-npx eyd-v check "Dimana kamu kuliah pasca sarjana?"
+eyd-v check "Dimana kamu kuliah pasca sarjana?"
 
 # Periksa berkas teks/markdown dan perbaiki langsung di tempat (--fix)
-npx eyd-v check artikel.md --fix
+eyd-v check artikel.md --fix
 
 # Periksa berkas dengan analisis skor keterbacaan (--score)
-npx eyd-v check artikel.md --score
+eyd-v check artikel.md --score
 
 # Periksa berkas dengan mode domain tertentu
-npx eyd-v check panduan-aplikasi.md --mode=ux
-npx eyd-v check landing-page.md --mode=marketing
-npx eyd-v check artikel-blog.md --mode=seo
-npx eyd-v check skripsi.md --mode=academic
+eyd-v check panduan-aplikasi.md --mode=ux
+eyd-v check landing-page.md --mode=marketing
+eyd-v check artikel-blog.md --mode=seo
+eyd-v check skripsi.md --mode=academic
+eyd-v check kontrak.md --mode=legal
+eyd-v check laporan-keuangan.md --mode=finance
 
 # Periksa perubahan file yang sudah di-stage di git (--staged)
-npx eyd-v check --staged
+eyd-v check --staged
 
 # Periksa berkas lokalisasi i18n JSON (hanya memeriksa nilai teks)
-npx eyd-v check locales/id.json
+eyd-v check locales/id.json
 
 # Format anotasi bawaan GitHub Actions (--format=github)
-npx eyd-v check docs/ --format=github
+eyd-v check docs/ --format=github
 
 # Dukungan Stdin / Pipeline Unix
-cat naskah.txt | npx eyd-v check
-git diff | npx eyd-v check
+cat naskah.txt | eyd-v check
+git diff | eyd-v check
 
 # Keluaran JSON terstruktur untuk bot / pipeline CI/CD
-npx eyd-v check "Sistem analisa ini penting, karena baru." --json
+eyd-v check "Sistem analisa ini penting, karena baru." --json
 ```
 
 ### 2. Cek Cepat Kata Baku & Padanan Istilah
 ```bash
 # Cek apakah kata baku atau nonbaku menurut KBBI/EYD V
-npx eyd-v kata antri
+eyd-v kata antri
 # Keluaran: Kata "antri" NONBAKU. Bentuk baku yang benar: "antre".
 
 # Cari padanan istilah teknologi resmi
-npx eyd-v istilah cache
+eyd-v istilah cache
 # Keluaran: Istilah: "cache" | Padanan: "tembolok" | Kategori: Komputasi
 ```
 
 ### 3. Mode Pemantau Berkas Otomatis (Watch Mode)
 ```bash
 # Pantau berkas atau direktori secara otomatis saat disimpan
-npx eyd-v watch docs/
-npx eyd-v watch artikel.md --fix
+eyd-v watch docs/
+eyd-v watch artikel.md --fix
 ```
 
 ### 4. Pemasang Git Pre-Commit Hook Otomatis
 ```bash
 # Pasang git hook pre-commit otomatis di repositori Anda
-npx eyd-v hook
+eyd-v hook
 ```
 
 ### 5. Server REST API Bawaan
 ```bash
 # Jalankan server REST API lokal (default port 3000)
-npx eyd-v serve
-PORT=8080 npx eyd-v serve
+eyd-v serve
+PORT=8080 eyd-v serve
 ```
 
 ### 6. Mode Playground Interaktif di Terminal (REPL)
 ```bash
-npx eyd-v repl
+eyd-v repl
 ```
 
 ### 7. Salin System Prompt Otomatis ke Clipboard
 ```bash
-npx eyd-v prompt --copy
+eyd-v prompt --copy
 ```
 
 ### 8. Memasang Aturan ke AI IDE & Coding Agents
 ```bash
 # Menu interaktif pemilihan IDE:
-npx eyd-v install
+eyd-v install
 
 # Pasang ke SEMUA platform sekaligus:
-npx eyd-v install --all
+eyd-v install --all
 
 # Pasang ke platform spesifik:
-npx eyd-v install --antigravity   # Google Antigravity (~/.gemini/config/skills/eyd-v/)
-npx eyd-v install --cursor        # Cursor IDE (.cursor/rules/ & .cursorrules)
-npx eyd-v install --windsurf      # Windsurf / Cascade (.windsurfrules)
-npx eyd-v install --claude        # Claude Code CLI (.claude/skills/eyd-v/ & CLAUDE.md)
-npx eyd-v install --copilot       # GitHub Copilot (.github/copilot-instructions.md)
-npx eyd-v install --cline         # Cline / Roo Code (.clinerules)
+eyd-v install --antigravity   # Google Antigravity (~/.gemini/config/skills/eyd-v/)
+eyd-v install --cursor        # Cursor IDE (.cursor/rules/ & .cursorrules)
+eyd-v install --windsurf      # Windsurf / Cascade (.windsurfrules)
+eyd-v install --claude        # Claude Code CLI (.claude/skills/eyd-v/ & CLAUDE.md)
+eyd-v install --copilot       # GitHub Copilot (.github/copilot-instructions.md)
+eyd-v install --cline         # Cline / Roo Code (.clinerules)
 ```
+
+*(Jika menjalankan langsung dari direktori klon Git tanpa `npm link`, ganti `eyd-v` dengan `node bin/cli.js`.)*
 
 ### 9. Mencari Kaidah & Pasal Resmi
 ```bash
-npx eyd-v search "tanda koma konjungsi"
-npx eyd-v search "huruf kapital jabatan"
-npx eyd-v search "bentuk terikat"
+eyd-v search "tanda koma konjungsi"
+eyd-v search "huruf kapital jabatan"
+eyd-v search "bentuk terikat"
 ```
 
 ### 10. Menjalankan MCP Server (Model Context Protocol)
 ```bash
-npx eyd-v mcp
+eyd-v mcp
 ```
 
-Konfigurasi `claude_desktop_config.json` atau Cursor MCP:
+Konfigurasi `claude_desktop_config.json` atau Cursor MCP (tanpa `npx`):
 ```json
 {
   "mcpServers": {
     "eyd-v": {
-      "command": "npx",
-      "args": ["-y", "eyd-v", "mcp"]
+      "command": "node",
+      "args": ["/path/ke/klon/eyd-v/src/mcp-server.js"]
     }
   }
 }
 ```
+*(Atau gunakan `"command": "eyd-v", "args": ["mcp"]` jika sudah memasang perintah global via Git.)*
 
 ---
 
@@ -268,7 +294,7 @@ Deploy REST API serverless berkecepatan tinggi ke edge network Cloudflare:
 ```bash
 # Masuk ke folder workers dan deploy via Wrangler
 cd workers
-npx wrangler deploy
+wrangler deploy
 ```
 
 ### 3. GitHub Composite Action (CI/CD)
@@ -281,12 +307,12 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Jalankan EYD V Linter
-        uses: ardianryan/eyd-v@v5.2.0
+        uses: ardianryan/eyd-v@v5.3.1
         with:
-          target: "docs/"
-          mode: "all"
+          path: "docs/"
+          mode: "general"
           score: "true"
 ```
 
@@ -316,7 +342,7 @@ Repositori ini menyertakan aplikasi web mandiri yang dapat digunakan secara luri
 ## 💻 Penggunaan Programmatic (Node.js & TypeScript SDK)
 
 ```bash
-npm install eyd-v
+npm install git+https://github.com/ardianryan/eyd-v.git
 ```
 
 ```javascript
@@ -395,6 +421,7 @@ eyd-v/
 ├── Dockerfile                        # Kontainer Node Alpine siap produksi
 ├── docker-compose.yml                # Orkestrasi Docker lokal
 ├── action.yml                        # GitHub Composite Action
+├── install.sh                        # Pemasang otomatis berbasis Git (tanpa npx)
 ├── .eydvrc.json                      # Berkas konfigurasi linter proyek
 ├── SKILL.md                          # Definisi Universal Agent Skill
 ├── package.json                      # Konfigurasi package & bin CLI
@@ -410,7 +437,10 @@ eyd-v/
 │   ├── eyd-v-ux/                     # Sub-skill UX writing
 │   ├── eyd-v-marketing/              # Sub-skill Copywriting & EPI
 │   ├── eyd-v-seo/                    # Sub-skill SEO organik
-│   └── eyd-v-academic/               # Sub-skill karya ilmiah
+│   ├── eyd-v-academic/               # Sub-skill karya ilmiah
+│   ├── eyd-v-legal/                  # Sub-skill hukum & regulasi
+│   ├── eyd-v-finance/                # Sub-skill bisnis & finansial
+│   └── eyd-v-humanizer/              # Sub-skill Humanizer bahasa Indonesia (26 pola)
 ├── data/
 │   ├── eyd-v-all-rules.json          # Dataset lengkap seluruh pasal EYD V
 │   ├── eyd-v-chunks.jsonl            # 246 semantic chunks siap RAG
@@ -484,14 +514,14 @@ Proyek ini menjunjung tinggi standar tata kelola proyek sumber terbuka yang tran
 
 Skill akademik membantu merumuskan pertanyaan, menyusun strategi pencarian, membuat matriks literatur, menyintesis bahan, menyusun draf, dan meninjau klaim. Baca [panduan akademik](skills/eyd-v-academic/SKILL.md). Data atau sumber yang belum tersedia ditandai secara eksplisit; tidak diisi dengan hasil rekaan.
 
-Fitur akademik pada bagian ini tersedia dalam checkout repositori dan dicatat pada bagian **Unreleased** di [changelog](CHANGELOG.md). Sebelum paket npm yang memuat fitur ini diterbitkan, jalankan `node bin/cli.js academic …` dari checkout atau gunakan paket lokal.
+Fitur akademik pada bagian ini tersedia mulai rilis **5.3.1** dan juga dapat dijalankan langsung dari checkout repositori melalui `node bin/cli.js academic …` atau perintah `eyd-v academic …` setelah instalasi Git.
 
 ### Tinjauan lokal melalui CLI
 
 ```sh
-npx eyd-v academic naskah.md --citation-style=apa
-npx eyd-v academic naskah.md --citation-style=ieee --json
-cat naskah.md | npx eyd-v academic --citation-style=apa --format=json
+eyd-v academic naskah.md --citation-style=apa
+eyd-v academic naskah.md --citation-style=ieee --json
+cat naskah.md | eyd-v academic --citation-style=apa --format=json
 ```
 
 Perintah `academic` membaca berkas UTF-8/Markdown atau stdin tanpa mengubahnya. Gaya sitasi bersifat opsional dan harus dipilih eksplisit untuk pencocokan. Opsi `--avoid-first-person` mengaktifkan saran menghindari persona pertama; secara bawaan “saya” dan “kami” tidak dianggap salah.
@@ -527,9 +557,11 @@ Pemeriksaan berjalan lokal tanpa API key. Belum mencakup pencarian literatur dar
 
 `eyd-v install --target <direktori>` dan instalasi Claude/Antigravity menyertakan skill, dokumentasi, dan sumber pendukung. Instalasi Cursor, Windsurf, Copilot, dan Cline menaruh bundle bersama di `.agents/skills/eyd-v` serta instruksi platform yang menunjuk kepadanya. `npm run build:skill` memperbarui arsip `dist/eyd-v.skill` dengan sumber pendukung yang sama. Demo web dan ekstensi VS Code belum menyediakan tinjauan akademik baru.
 
-### Proyek pembanding
+### Proyek pembanding & rujukan adaptasi
 
-[Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) (CC BY-NC 4.0) dan [naskah-id](https://github.com/nothinx/naskah-id) (MIT; korpus contoh memiliki lisensi tersendiri) ditinjau sebagai pembanding alur riset dan penulisan Indonesia. Kode dan panduan fitur ini ditulis untuk EYD V tanpa menyalin materi kedua proyek tersebut.
+- [Humanizer](https://github.com/blader/humanizer) (MIT) diadaptasi ke bahasa Indonesia pada `skills/eyd-v-humanizer/SKILL.md` (26 pola anti-tulisan AI).
+- [bahasa-skills](https://github.com/alvinindra/bahasa-skills) (MIT) menjadi rujukan pengayaan materi copywriting, media sosial, dan penyuntingan penelitian/akademik pada `skills/eyd-v-marketing/` dan `skills/eyd-v-academic/`.
+- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) (CC BY-NC 4.0) dan [naskah-id](https://github.com/nothinx/naskah-id) (MIT; korpus contoh memiliki lisensi tersendiri) ditinjau sebagai pembanding alur riset dan penulisan Indonesia.
 
 <!-- eyd-v:docs-navigation -->
 ## Dokumentasi terkait

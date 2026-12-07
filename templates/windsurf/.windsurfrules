@@ -10,7 +10,7 @@ Saat menghasilkan atau menyunting konten berbahasa Indonesia (dokumentasi, teks 
    - Luluhkan fonem k, t, s, p: 'mengubah' (bukan 'merubah'), 'menyosialisasikan', 'memesona', 'memengaruhi'.
 3. TANDA BACA & ANTI-SLOP:
    - JANGAN gunakan koma sebelum 'karena', 'sebab', 'sehingga', 'bahwa', 'agar' jika anak kalimat di belakang.
-   - Hindari klise AI ("Di era modern ini...", "sangat krusial", "menyelami").
+   - Hindari klise AI ("Di era modern ini...", "sangat krusial", "menyelami"). Untuk penyuntingan alami & penghapusan pola AI, baca `.agents/skills/eyd-v/skills/eyd-v-humanizer/SKILL.md`.
    - Format rupiah tanpa spasi/titik: Rp50.000.
 4. ISTILAH TEKNOLOGI & DOMAIN:
    - Utamakan padanan baku: 'unduh', 'unggah', 'rekayasa prompt', 'kecerdasan buatan'.

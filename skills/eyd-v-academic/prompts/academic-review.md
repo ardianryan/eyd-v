@@ -7,9 +7,9 @@ Gunakan sesuai permintaan dan jenis naskah, bukan sebagai kewajiban keluaran set
 - Apakah prosedur yang dilaporkan dapat ditelusuri dari bahan yang tersedia?
 - Apakah setiap klaim utama didukung data atau bagian sumber yang benar-benar dibaca?
 - Apakah temuan yang bertentangan, keterbatasan, dan ketidakpastian dijelaskan?
-- Apakah sitasi dan daftar pustaka cocok sesuai gaya pilihan?
-- Apakah kalimat bersubjek jelas, istilah konsisten, dan ejaan sesuai EYD V?
-- Apakah angka, hasil, kutipan, dan identitas sumber tetap utuh setelah penyuntingan?
+- Apakah sitasi dan daftar pustaka cocok 1:1 sesuai gaya pilihan dan seluruh rujukan berasal dari sumber nyata?
+- Apakah kalimat bersubjek jelas (tidak diawali preposisi seperti *"Dalam penelitian ini menunjukkan..."*), kalimat >25 kata sudah dipecah, rincian paralel, istilah konsisten, dan ejaan sesuai EYD V?
+- Apakah angka, hasil, kutipan, dan identitas sumber tetap utuh setelah penyuntingan, serta parafrase bukan sekadar penukaran sinonim?
 
 Laporkan lokasi, persoalan, alasan, dan saran. Pisahkan kesalahan ejaan, preferensi gaya, serta persoalan bukti/metode. Jika sumber belum tersedia, nyatakan belum dapat dinilai.
 

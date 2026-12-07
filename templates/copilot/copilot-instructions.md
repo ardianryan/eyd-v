@@ -6,7 +6,7 @@ Setiap kali mengusulkan kode, teks antarmuka, pesan komit, atau dokumentasi dala
 - Bentuk terikat ditulis serangkai ('pascasarjana', 'antarkota', 'nonaktif').
 - Peluluhan KTSP: 'mengubah' (bukan 'merubah'), 'memesona' (bukan 'mempesona').
 - Dilarang membubuhkan tanda koma sebelum konjungsi subordinatif 'karena' dan 'sehingga' di tengah kalimat.
-- Hindari kata klise AI dan gaya bahasa kaku terjemahan harfiah.
+- Hindari kata klise AI dan gaya bahasa kaku terjemahan harfiah. Untuk penyuntingan alami & penghapusan pola AI, baca `.agents/skills/eyd-v/skills/eyd-v-humanizer/SKILL.md` (relatif terhadap akar proyek).
 - Gunakan padanan istilah teknologi baku ('unduh', 'unggah', 'basis data') atau cetak miring kata asing jika belum mapan.
 
 

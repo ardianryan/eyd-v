@@ -58,7 +58,8 @@ ${COLOR.cyan}================================================================${C
 function printHelp() {
   printBanner();
   console.log(`${COLOR.bold}PENGGUNAAN:${COLOR.reset}
-  npx eyd-v <perintah> [opsi/argumen]
+  eyd-v <perintah> [opsi/argumen]   (setelah pasang via Git / npm link)
+  node bin/cli.js <perintah>        (langsung dari direktori klon Git)
 
 ${COLOR.bold}PERINTAH UTAMA:${COLOR.reset}
   ${COLOR.green}academic${COLOR.reset} <berkas|->       Tinjau akademik; --citation-style=apa|ieee --json
@@ -98,13 +99,13 @@ ${COLOR.bold}OPSI PERINTAH INSTALL:${COLOR.reset}
   --target <dir>           Pasang berkas SKILL.md ke direktori kustom
 
 ${COLOR.bold}CONTOH PENGGUNAAN:${COLOR.reset}
-  npx eyd-v check "Dimana kamu pasca sarjana?"
-  npx eyd-v check artikel.md --mode=seo --score
-  npx eyd-v check --staged
-  npx eyd-v kata antri
-  npx eyd-v istilah cache
-  npx eyd-v serve --port 3000
-  npx eyd-v watch docs/
+  eyd-v check "Dimana kamu pasca sarjana?"
+  eyd-v check artikel.md --mode=seo --score
+  eyd-v check --staged
+  eyd-v kata antri
+  eyd-v istilah cache
+  eyd-v serve --port 3000
+  eyd-v watch docs/
 `);
 }
 
@@ -288,7 +289,7 @@ function handleCheck() {
 
   if (!rawTarget) {
     console.error(`${COLOR.red}[GALAT] Harap masukkan teks atau path berkas yang ingin diperiksa.${COLOR.reset}`);
-    console.log(`Contoh: npx eyd-v check "Dimana letak pasca sarjana?" atau npx eyd-v check artikel.md --mode=seo`);
+    console.log(`Contoh: eyd-v check "Dimana letak pasca sarjana?" atau node bin/cli.js check artikel.md --mode=seo`);
     process.exit(1);
   }
 
@@ -408,7 +409,7 @@ function runCheckProcess(textToCheck, isFile, isFix, isJson, isGithub, isGithubP
     console.log(`${COLOR.dim}Cadangan berkas asli disimpan di:${COLOR.reset} ${backupFile}\n`);
   } else if (isFile) {
     console.log(`${COLOR.cyan}Gunakan opsi --fix untuk menerapkan perbaikan otomatis langsung ke berkas:${COLOR.reset}`);
-    console.log(`   npx eyd-v check "${filePath}" --fix\n`);
+    console.log(`   eyd-v check "${filePath}" --fix\n`);
   } else {
     console.log(`${COLOR.bold}${COLOR.cyan}Rekomendasi Teks Bersih:${COLOR.reset}`);
     console.log(`${COLOR.green}${result.correctedText}${COLOR.reset}\n`);
@@ -459,7 +460,7 @@ function handlePrompt() {
 
   console.log(`\n${COLOR.bold}${COLOR.cyan}=== SYSTEM PROMPT EYD V INDONESIA ===${COLOR.reset}\n`);
   console.log(promptText);
-  console.log(`\n${COLOR.dim}Tip: Gunakan "npx eyd-v prompt --copy" untuk langsung menyalin ke clipboard OS.${COLOR.reset}\n`);
+  console.log(`\n${COLOR.dim}Tip: Gunakan "eyd-v prompt --copy" (atau "node bin/cli.js prompt --copy") untuk langsung menyalin ke clipboard OS.${COLOR.reset}\n`);
 }
 
 function handleRepl() {
@@ -507,7 +508,7 @@ function handleSearch() {
   const query = args.slice(1).join(' ').trim();
   if (!query) {
     console.error(`${COLOR.red}[GALAT] Harap masukkan kata kunci pencarian.${COLOR.reset}`);
-    console.log(`Contoh: npx eyd-v search "tanda koma"`);
+    console.log(`Contoh: eyd-v search "tanda koma"`);
     process.exit(1);
   }
 
@@ -527,7 +528,7 @@ function handleSearch() {
 
     const preview = r.content.split('\n').slice(0, 8).join('\n   ');
     console.log(`   ${preview}`);
-    console.log(`\n   ${COLOR.dim}Ketik "npx eyd-v rule ${r.id}" untuk membaca pasal lengkap.${COLOR.reset}\n`);
+    console.log(`\n   ${COLOR.dim}Ketik "eyd-v rule ${r.id}" untuk membaca pasal lengkap.${COLOR.reset}\n`);
   });
 }
 
@@ -548,7 +549,7 @@ function handleRule() {
   const id = args[1];
   if (!id) {
     console.error(`${COLOR.red}[GALAT] Masukkan ID pasal yang ingin dibaca.${COLOR.reset}`);
-    console.log(`Contoh: npx eyd-v rule "tanda-titik#1"`);
+    console.log(`Contoh: eyd-v rule "tanda-titik#1"`);
     process.exit(1);
   }
 
@@ -766,7 +767,14 @@ function handleInitHook() {
   const hookScript = `#!/bin/sh
 # EYD V Pre-commit Linter
 echo "Menjalankan pemeriksaan EYD V sebelum commit..."
-npx eyd-v check --staged || exit 1
+if command -v eyd-v >/dev/null 2>&1; then
+  eyd-v check --staged || exit 1
+elif [ -f "./bin/cli.js" ]; then
+  node ./bin/cli.js check --staged || exit 1
+else
+  echo "[GALAT] Perintah 'eyd-v' belum terpasang. Pasang via: npm install -g git+https://github.com/ardianryan/eyd-v.git"
+  exit 1
+fi
 `;
 
   fs.writeFileSync(hookFile, hookScript, { mode: 0o755 });
@@ -778,7 +786,7 @@ function handleKata() {
   const word = args[1];
   if (!word) {
     console.error(`${COLOR.red}[GALAT] Harap masukkan satu kata yang ingin diperiksa.${COLOR.reset}`);
-    console.log(`Contoh: npx eyd-v kata antri`);
+    console.log(`Contoh: eyd-v kata antri`);
     process.exit(1);
   }
 
@@ -799,7 +807,7 @@ function handleIstilah() {
   const query = args.slice(1).join(' ').trim();
   if (!query) {
     console.error(`${COLOR.red}[GALAT] Harap masukkan istilah yang dicari.${COLOR.reset}`);
-    console.log(`Contoh: npx eyd-v istilah cache atau npx eyd-v istilah "force majeure"`);
+    console.log(`Contoh: eyd-v istilah cache atau eyd-v istilah "force majeure"`);
     process.exit(1);
   }
 

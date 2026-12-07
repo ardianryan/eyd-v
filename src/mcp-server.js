@@ -60,7 +60,7 @@ const TOOLS = [
   },
   {
     name: 'check_spelling',
-    description: 'Memeriksa teks bahasa Indonesia terhadap kaidah resmi EYD V dan etika penulisan ranah profesional (UX writing, marketing, SEO, akademik).',
+    description: 'Memeriksa teks bahasa Indonesia terhadap kaidah resmi EYD V dan etika penulisan ranah profesional (UX writing, marketing, SEO, akademik, legal, finansial).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -70,8 +70,8 @@ const TOOLS = [
         },
         domain: {
           type: 'string',
-          enum: ['general', 'ux', 'marketing', 'seo', 'academic'],
-          description: 'Ranah penulisan profesional (general, ux, marketing, seo, academic). Default: general'
+          enum: ['general', 'ux', 'marketing', 'seo', 'academic', 'legal', 'finance'],
+          description: 'Ranah penulisan profesional (general, ux, marketing, seo, academic, legal, finance). Default: general'
         }
       },
       required: ['text']

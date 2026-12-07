@@ -1,4 +1,4 @@
-export type EydDomainMode = 'general' | 'ux' | 'marketing' | 'seo' | 'academic';
+export type EydDomainMode = 'general' | 'ux' | 'marketing' | 'seo' | 'academic' | 'legal' | 'finance';
 
 export interface CheckOptions {
   mode?: EydDomainMode;
@@ -17,7 +17,7 @@ export interface ReadabilityMetrics {
 }
 
 export interface EydError {
-  type: 'PREPOSISI' | 'BENTUK_TERIKAT' | 'GABUNGAN_KATA' | 'PARTIKEL' | 'PELULUHAN_KTSP' | 'KOSAKATA_NONBAKU' | 'TANDA_BACA' | 'TANDA_BACA_SUBORDINATIF' | 'TANDA_BACA_WAKTU' | 'TANDA_PISAH_RENTANG' | 'SINGKATAN' | 'ANGKA_DAN_MATA_UANG' | 'PLEONASME' | 'KONSISTENSI_PRONOMINA' | 'ETIKA_PARIWARA' | 'SEO_TITLE_LENGTH' | 'RAGAM_AKADEMIK' | string;
+  type: 'PREPOSISI' | 'BENTUK_TERIKAT' | 'GABUNGAN_KATA' | 'PARTIKEL' | 'PELULUHAN_KTSP' | 'KOSAKATA_NONBAKU' | 'TANDA_BACA' | 'TANDA_BACA_SUBORDINATIF' | 'TANDA_BACA_WAKTU' | 'TANDA_PISAH_RENTANG' | 'SINGKATAN' | 'ANGKA_DAN_MATA_UANG' | 'PLEONASME' | 'KONSISTENSI_PRONOMINA' | 'ETIKA_PARIWARA' | 'SEO_TITLE_LENGTH' | 'RAGAM_AKADEMIK' | 'ISTILAH_HUKUM' | 'ISTILAH_FINANSIAL' | string;
   original: string;
   suggestion: string;
   rule: string;
