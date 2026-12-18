@@ -1,4 +1,4 @@
-FROM node:26-alpine AS runner
+FROM node:26.15.1-alpine AS runner
 
 WORKDIR /app
 

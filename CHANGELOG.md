@@ -5,6 +5,14 @@ Format catatan ini mengacu pada panduan [Keep a Changelog](https://keepachangelo
 
 ---
 
+## [5.3.3] - 2026-12-18
+
+### Keamanan
+
+- Mengunci *base image* Docker pada `Dockerfile` dari `node:26-alpine` ke **`node:26.15.1-alpine`** untuk memastikan *container* menggunakan rilis Node.js 26.x yang sudah ditambal (CVSS 9.8).
+
+---
+
 ## [5.3.2] - 2026-12-07
 
 ### Ditambahkan
